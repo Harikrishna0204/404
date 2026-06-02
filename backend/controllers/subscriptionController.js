@@ -18,7 +18,7 @@ exports.getSubscriptions = async (req, res) => {
 // ✅ ADD subscription
 exports.addSubscription = async (req, res) => {
   try {
-    const { userId, name, price, renewalDate, planType, image, url } = req.body;
+    const { userId, name, price, renewalDate, planType, image, url, paymentMethod } = req.body;
 
     // 🔍 Validation
     if (!userId || !name || price === undefined || price === null || !renewalDate) {
@@ -32,7 +32,8 @@ exports.addSubscription = async (req, res) => {
       renewalDate,
       planType,
       image,
-      url
+      url,
+      paymentMethod
     });
 
     await newSub.save();

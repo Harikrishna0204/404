@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Login.css";
 
 function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,7 +31,7 @@ function Login() {
       localStorage.setItem("user", JSON.stringify(res.data.user));
 
       alert("✅ Login successful!");
-      window.location.href = "/dashboard";
+      navigate("/dashboard");
     } catch (err) {
       console.error("❌ Login error:", err);
       const errorMsg = err.response?.data?.message || "Invalid credentials";
@@ -81,7 +83,7 @@ function Login() {
         <p className="register-text">
           Don't have an account? 
           <span 
-            onClick={() => window.location.href = "/register"}
+            onClick={() => navigate("/register")}
             style={{ cursor: "pointer", color: "#6c63ff" }}
           >
             {" "}Register

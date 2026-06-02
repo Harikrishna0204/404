@@ -19,7 +19,7 @@ exports.register = async (req, res) => {
     // ✅ Check if user exists
     let user = await User.findOne({ email: trimmedEmail });
     if (user) {
-      return res.status(400).json({ message: "User already exists" });
+      return res.status(400).json({ message: "User already registered" });
     }
 
     // ✅ Hash password
@@ -83,11 +83,58 @@ exports.login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        profilePhoto: user.profilePhoto || "",
       },
     });
 
   } catch (err) {
     console.error("LOGIN ERROR:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// 👤 UPDATE PROFILE
+exports.updateProfile = async (req, res) => {
+  try {
+    const { name, email, profilePhoto } = req.body;
+    const { id } = req.params;
+
+    if (!name || !email) {
+      return res.status(400).json({ message: "Please fill all fields" });
+    }
+
+    const trimmedEmail = email.trim().toLowerCase();
+
+    // Check if another user has this email
+    const existingUser = await User.findOne({ email: trimmedEmail });
+    if (existingUser && existingUser._id.toString() !== id) {
+      return res.status(400).json({ message: "Email is already in use" });
+    }
+
+    const user = await User.findById(id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.name = name.trim();
+    user.email = trimmedEmail;
+    if (profilePhoto !== undefined) {
+      user.profilePhoto = profilePhoto;
+    }
+    await user.save();
+
+    res.json({
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        profilePhoto: user.profilePhoto || "",
+      },
+      message: "Profile updated successfully"
+    });
+
+  } catch (err) {
+    console.error("UPDATE PROFILE ERROR:", err);
     res.status(500).json({ message: "Server error" });
   }
 };

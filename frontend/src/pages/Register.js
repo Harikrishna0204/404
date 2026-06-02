@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Login.css";
 
 function Register() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,7 +42,7 @@ function Register() {
       
       // Redirect to login
       setTimeout(() => {
-        window.location.href = "/";
+        navigate("/");
       }, 1000);
     } catch (err) {
       console.error("❌ Registration error:", err);
@@ -102,7 +104,7 @@ function Register() {
 
         <p className="register-text">
           Already have an account? 
-          <span onClick={() => window.location.href = "/"} style={{ cursor: "pointer", color: "#6c63ff" }}>
+          <span onClick={() => navigate("/")} style={{ cursor: "pointer", color: "#6c63ff" }}>
             {" "}Login
           </span>
         </p>

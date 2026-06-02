@@ -8,6 +8,7 @@ const subscriptionSchema = new mongoose.Schema({
   renewalDate: Date,
   image: String,
   url: String,  // ✅ URL to open platform
+  paymentMethod: String,
   createdAt: { type: Date, default: Date.now }
 });
 
